@@ -4,6 +4,7 @@ import Register from './pages/Register';
 import Home from './pages/Home';
 import Users from './pages/Users';
 import Profile from './pages/Profile';
+import Quotes from './pages/Quotes';
 import Navbar from './components/Navbar';
 import { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -30,6 +31,12 @@ function App() {
             <ProtectedRoute>
               <Navbar />
               <Profile />
+            </ProtectedRoute>
+          } />
+          <Route path="/quotes" element={
+            <ProtectedRoute>
+              <Navbar />
+              <Quotes />
             </ProtectedRoute>
           } />
         </Routes>

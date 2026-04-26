@@ -36,7 +36,7 @@ const Navbar = () => {
     return (
         <nav className="bg-blue-600 text-white p-4 flex justify-between items-center">
         <div className="text-xl font-bold">
-            <Link to="/">Security App</Link>
+            <Link to="/">Quote Kingdom</Link>
         </div>
         <div>
             {menus.map((menu) => (

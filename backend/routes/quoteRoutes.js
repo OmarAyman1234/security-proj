@@ -6,6 +6,9 @@ const { authenticate, isAdmin } = require('../middlewares/authMiddleware');
 // 1. Get All Quotes (Any authenticated user)
 router.get('/', authenticate, quoteController.getAllQuotes);
 
+// 5. Get My Quotes (Admins only)
+router.get('/my-quotes', authenticate, isAdmin, quoteController.getMyQuotes);
+
 // 2. Add New Quote (Admins only)
 router.post('/', authenticate, isAdmin, quoteController.createQuote);
 

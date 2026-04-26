@@ -3,7 +3,7 @@ const Quote = require('../models/Quote');
 // 1. Get All quotes: Returns all quotes in the system (Available to any authenticated user)
 exports.getAllQuotes = async (req, res) => {
   try {
-    const quotes = await Quote.find().populate('addedBy', 'username');
+    const quotes = await Quote.find().populate('addedBy', 'username').sort({ createdAt: -1 });
     return res.status(200).json(quotes);
   } catch (error) {
     console.error('Error fetching quotes:', error);
@@ -82,6 +82,17 @@ exports.deleteQuote = async (req, res) => {
     return res.status(200).json({ message: 'Quote deleted successfully' });
   } catch (error) {
     console.error('Error deleting quote:', error);
+    return res.status(500).json({ message: 'Internal server error' });
+  }
+};
+
+// 5. Get My Quotes (FOR ADMINS ONLY): Returns quotes added by the currently logged in admin
+exports.getMyQuotes = async (req, res) => {
+  try {
+    const quotes = await Quote.find({ addedBy: req.user._id }).populate('addedBy', 'username').sort({ createdAt: -1 });
+    return res.status(200).json(quotes);
+  } catch (error) {
+    console.error('Error fetching my quotes:', error);
     return res.status(500).json({ message: 'Internal server error' });
   }
 };
