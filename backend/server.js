@@ -20,12 +20,14 @@ const authRoutes = require('./routes/authRoutes');
 const menuRoutes = require('./routes/menuRoutes');
 const roleRoutes = require('./routes/roleRoutes');
 const roleMenuRoutes = require('./routes/roleMenuRoutes');
+const userRoutes = require('./routes/userRoutes');
 
 // Basic Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/menus', menuRoutes);
 app.use('/api/roles', roleRoutes);
 app.use('/api/roleMenus', roleMenuRoutes);
+app.use('/api/users', userRoutes);
 
 app.get('/', (req, res) => {
     res.send('API is running...');
