@@ -55,16 +55,7 @@ exports.deleteRoleMenu = async (req, res) => {
 
 exports.getAuthorizedMenus = async (req, res) => {
   try {
-    const { token } = req.body;
-    if (!token) {
-      return res.status(401).json({ message: 'Token is required in request body' });
-    }
-    
-    // Verify and decode the token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_default_secret_key_here');
-    
-    // Extract the role ID from the decoded token (handles both populated object or direct ID)
-    const roleId = decoded.role._id || decoded.role;
+    const roleId = req.user.role._id;
     
     const roleMenus = await RoleMenu.find({ role_id: roleId }).populate('menu_id');
     
